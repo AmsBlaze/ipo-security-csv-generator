@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-11-29T19:30:09.902166+00:00",
-  "generated_ist": "2026-11-30T01:00:09.902163+05:30",
-  "generated_date_ddmmyyyy": "30/11/2026",
-  "filename": "NSE_CM_security_30112026.csv",
-  "csv_filename": "NSE_CM_security_30112026.csv",
-  "ipo_count": 7,
-  "skipped_count": 22,
-  "open_count": 5,
+  "generated_utc": "2026-12-01T00:17:06.477262+00:00",
+  "generated_ist": "2026-12-01T05:47:06.477260+05:30",
+  "generated_date_ddmmyyyy": "01/12/2026",
+  "filename": "NSE_CM_security_01122026.csv",
+  "csv_filename": "NSE_CM_security_01122026.csv",
+  "ipo_count": 6,
+  "skipped_count": 24,
+  "open_count": 4,
   "upcoming_count": 2,
   "complete_ipos": [
     {
@@ -38,13 +38,6 @@
       "isin": "INE2DGI01010"
     },
     {
-      "ipo_name": "Foodlink F&B Holdings (India) IPO",
-      "status": "open",
-      "symbol": "FOODLINK",
-      "instrument_name": "Foodlink F&B Holdings (India)",
-      "isin": "INE0PJD01021"
-    },
-    {
       "ipo_name": "Sri Priyanka Geo Commex IPO",
       "status": "upcoming",
       "symbol": "SPGCL",
@@ -72,8 +65,8 @@
   ],
   "skipped_ipos": [
     {
-      "id": "swara-baby-products-limited-ipo",
-      "name": "Swara Baby Products IPO",
+      "id": "integris-medtech-limited-ipo",
+      "name": "Integris Medtech IPO",
       "status": "upcoming",
       "missing_fields": [
         "symbol",
@@ -81,8 +74,26 @@
       ]
     },
     {
-      "id": "integris-medtech-limited-ipo",
-      "name": "Integris Medtech IPO",
+      "id": "vishwas-refoils-and-consumer-limited-ipo",
+      "name": "Vishwas Refoils & Consumer IPO",
+      "status": "upcoming",
+      "missing_fields": [
+        "symbol",
+        "isin"
+      ]
+    },
+    {
+      "id": "encube-ethicals-limited-ipo",
+      "name": "Encube Ethicals IPO",
+      "status": "upcoming",
+      "missing_fields": [
+        "symbol",
+        "isin"
+      ]
+    },
+    {
+      "id": "swara-baby-products-limited-ipo",
+      "name": "Swara Baby Products IPO",
       "status": "upcoming",
       "missing_fields": [
         "symbol",
