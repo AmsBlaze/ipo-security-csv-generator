@@ -1,14 +1,35 @@
 {
-  "generated_utc": "2026-12-06T19:28:05.039409+00:00",
-  "generated_ist": "2026-12-07T00:58:05.039407+05:30",
-  "generated_date_ddmmyyyy": "07/12/2026",
-  "filename": "NSE_CM_security_07122026.csv",
-  "csv_filename": "NSE_CM_security_07122026.csv",
-  "ipo_count": 12,
-  "skipped_count": 23,
-  "open_count": 10,
+  "generated_utc": "2026-12-08T00:43:03.159344+00:00",
+  "generated_ist": "2026-12-08T06:13:03.159342+05:30",
+  "generated_date_ddmmyyyy": "08/12/2026",
+  "filename": "NSE_CM_security_08122026.csv",
+  "csv_filename": "NSE_CM_security_08122026.csv",
+  "ipo_count": 13,
+  "skipped_count": 24,
+  "open_count": 11,
   "upcoming_count": 2,
   "complete_ipos": [
+    {
+      "ipo_name": "Mehta Hitech Industries IPO",
+      "status": "open",
+      "symbol": "MEHTAHITEC",
+      "instrument_name": "Mehta Hitech Industries",
+      "isin": "INE1FZX01016"
+    },
+    {
+      "ipo_name": "Milestone Gears IPO",
+      "status": "open",
+      "symbol": "MILEGEARS",
+      "instrument_name": "Milestone Gears",
+      "isin": "INE1V5E01021"
+    },
+    {
+      "ipo_name": "Mother Agri Food IPO",
+      "status": "open",
+      "symbol": "MOTHERAGRI",
+      "instrument_name": "Mother Agri Food",
+      "isin": "INE0ROK01014"
+    },
     {
       "ipo_name": "Cloud Interiors IPO",
       "status": "open",
@@ -66,20 +87,6 @@
       "isin": "INE077301021"
     },
     {
-      "ipo_name": "Encube Ethicals IPO",
-      "status": "open",
-      "symbol": "ENCUBE",
-      "instrument_name": "Encube Ethicals",
-      "isin": "INE302V01026"
-    },
-    {
-      "ipo_name": "Vishwas Refoils & Consumer IPO",
-      "status": "open",
-      "symbol": "VRCL",
-      "instrument_name": "Vishwas Refoils & Consumer",
-      "isin": "INE0Q8001010"
-    },
-    {
       "ipo_name": "Sri Priyanka Geo Commex IPO",
       "status": "upcoming",
       "symbol": "SPGCL",
@@ -107,8 +114,8 @@
   ],
   "skipped_ipos": [
     {
-      "id": "mehta-hitech-industries-limited-ipo",
-      "name": "Mehta Hitech Industries IPO",
+      "id": "aditya-creative-ornaments-limited-ipo",
+      "name": "Aditya Creative Ornaments IPO",
       "status": "upcoming",
       "missing_fields": [
         "symbol",
@@ -116,8 +123,8 @@
       ]
     },
     {
-      "id": "milestone-gears-limited-ipo",
-      "name": "Milestone Gears IPO",
+      "id": "sobo-films-holdings-limited-ipo",
+      "name": "Sobo Films Holdings IPO",
       "status": "upcoming",
       "missing_fields": [
         "symbol",
@@ -125,8 +132,17 @@
       ]
     },
     {
-      "id": "mother-agri-food-limited-ipo",
-      "name": "Mother Agri Food IPO",
+      "id": "incred-holdings-limited-ipo",
+      "name": "InCred Holdings IPO",
+      "status": "upcoming",
+      "missing_fields": [
+        "symbol",
+        "isin"
+      ]
+    },
+    {
+      "id": "veritas-finance-limited-ipo",
+      "name": "Veritas Finance IPO",
       "status": "upcoming",
       "missing_fields": [
         "symbol",
