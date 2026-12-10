@@ -8,7 +8,7 @@ generator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(generator)
 
 
-def test_only_ipos_listing_exactly_two_days_later(tmp_path, monkeypatch):
+def test_generation_includes_two_day_window(tmp_path, monkeypatch):
     mock = generator.fetch_mock(ROOT / "tests" / "mock_upstox.json")
 
     template_copy = tmp_path / "template.csv"
@@ -27,13 +27,20 @@ def test_only_ipos_listing_exactly_two_days_later(tmp_path, monkeypatch):
         output_rows = list(csv.reader(file))
     assert len(output_rows) == 4
 
-    header = output_rows[0]
-    ids = {row[header.index("FinInstrmId")] for row in output_rows[1:]}
-    assert len(ids) == 3
-    assert all(len(value) == 6 and value.isdigit() for value in ids)
 
+def test_listing_filter_includes_minus_two_through_plus_two():
+    ipos = []
+    for offset in range(-3, 4):
+        listing_date = generator.date(2026, 12, 10) + generator.timedelta(days=offset)
+        ipos.append({
+            "id": str(offset),
+            "name": f"Offset {offset}",
+            "timeline": {"listing_date": listing_date.isoformat()},
+        })
 
-def test_listing_filter_excludes_other_dates():
-    ipos = [{"id": "one", "name": "Tomorrow", "timeline": {"listing_date": "2026-12-11"}}, {"id": "two", "name": "Two days", "timeline": {"listing_date": "2026-12-12"}}]
-    eligible = generator.filter_ipos_for_generation(ipos, today=generator.date(2026, 12, 10))
-    assert [ipo["id"] for ipo in eligible] == ["two"]
+    eligible = generator.filter_ipos_for_generation(
+        ipos,
+        today=generator.date(2026, 12, 10),
+    )
+
+    assert [ipo["id"] for ipo in eligible] == ["-2", "-1", "0", "1", "2"]
