@@ -925,6 +925,7 @@ def get_output_filename() -> str:
 def generate(
     ipos: list[dict],
     token: str | None = None,
+    today: date | None = None,
 ) -> tuple[
     int,
     Path,
@@ -1024,9 +1025,10 @@ def generate(
     # FILTER IPOs BY LISTING DATE
     # --------------------------------------------------------
 
-    valid_ipos = filter_ipos_for_generation(
-        valid_ipos
-    )
+valid_ipos = filter_ipos_for_generation(
+    valid_ipos,
+    today=today,
+)
 
     # --------------------------------------------------------
     # NO ELIGIBLE IPOs
