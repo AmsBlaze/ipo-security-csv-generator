@@ -1,3 +1,4 @@
+
 {
   "open": [
     {
@@ -5,14 +6,20 @@
       "symbol": "DEMOOPEN",
       "name": "Demo Open Limited IPO",
       "status": "open",
-      "isin": "INE000000001"
+      "isin": "INE000000001",
+      "timeline": {
+        "listing_date": "2026-12-12"
+      }
     },
     {
       "id": "demo-shared-ipo",
       "symbol": "SHARED",
       "name": "Shared Demo Limited IPO",
       "status": "open",
-      "isin": "INE000000002"
+      "isin": "INE000000002",
+      "timeline": {
+        "listing_date": "2026-12-12"
+      }
     }
   ],
   "upcoming": [
@@ -21,14 +28,20 @@
       "symbol": "DEMOUNDER",
       "name": "Demo Upcoming Limited IPO",
       "status": "upcoming",
-      "isin": "INE000000003"
+      "isin": "INE000000003",
+      "timeline": {
+        "listing_date": "2026-12-12"
+      }
     },
     {
       "id": "demo-shared-ipo",
       "symbol": "SHARED",
       "name": "Shared Demo Limited IPO",
       "status": "upcoming",
-      "isin": "INE000000002"
+      "isin": "INE000000002",
+      "timeline": {
+        "listing_date": "2026-12-12"
+      }
     }
   ]
 }
