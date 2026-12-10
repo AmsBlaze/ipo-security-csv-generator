@@ -37,7 +37,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import NoReturn
 from zoneinfo import ZoneInfo
@@ -71,6 +71,7 @@ UPSTOX_URL = (
 STATUSES = (
     "open",
     "upcoming",
+    "closed",
 )
 
 
@@ -362,6 +363,71 @@ def fetch_ipo_details(
 
 
 # ============================================================
+# LISTING DATE FILTER
+# ============================================================
+
+def get_listing_date(ipo: dict) -> date | None:
+    """Extract the IPO listing date from Upstox."""
+
+    timeline = ipo.get("timeline") or {}
+
+    listing_date = timeline.get("listing_date")
+
+    if not listing_date:
+        return None
+
+    try:
+        return date.fromisoformat(
+            str(listing_date).strip()
+        )
+    except ValueError:
+        return None
+
+
+def filter_ipos_for_generation(
+    ipos: list[dict],
+    today: date | None = None,
+) -> list[dict]:
+    """
+    Include only IPOs listing exactly two calendar
+    days after the current IST date.
+    """
+
+    if today is None:
+        today = datetime.now(
+            ZoneInfo("Asia/Kolkata")
+        ).date()
+
+    eligible_ipos = []
+
+    for ipo in ipos:
+
+        listing_date = get_listing_date(ipo)
+
+        if listing_date is None:
+            print(
+                "FLAGGED / SKIPPED: "
+                f"{ipo.get('name') or ipo.get('id')}: "
+                "missing or invalid listing date."
+            )
+            continue
+
+        generation_date = (
+            listing_date - timedelta(days=2)
+        )
+
+        if generation_date == today:
+            eligible_ipos.append(ipo)
+
+            print(
+                "ELIGIBLE IPO: "
+                f"{ipo.get('name') or ipo.get('id')} "
+                f"| Listing date: {listing_date}"
+            )
+
+    return eligible_ipos
+
+# ============================================================
 # MISSING FIELD CHECK
 # ============================================================
 
@@ -413,8 +479,8 @@ def enrich_missing_fields(
             )
         )
 
-        if missing_before:
-
+if missing_before or get_listing_date(ipo_copy) is None:
+  
             ipo_id = str(
                 ipo_copy.get("id") or ""
             ).strip()
@@ -464,6 +530,28 @@ def enrich_missing_fields(
                         ipo_copy[
                             field
                         ] = detail_value
+
+
+                # Also retrieve the listing date.
+                if get_listing_date(ipo_copy) is None:
+
+                    detail_listing_date = (
+                        get_listing_date(details)
+                    )
+
+                    if detail_listing_date:
+
+                        timeline = dict(
+                            ipo_copy.get("timeline") or {}
+                        )
+
+                        timeline["listing_date"] = (
+                            detail_listing_date.isoformat()
+                        )
+
+                        ipo_copy["timeline"] = timeline
+
+
 
         missing_after = (
             get_missing_fields(
@@ -931,15 +1019,36 @@ def generate(
                     ipo
                 )
 
+ 
     # --------------------------------------------------------
-    # No complete IPOs
+    # FILTER IPOs BY LISTING DATE
+    # --------------------------------------------------------
+
+    valid_ipos = filter_ipos_for_generation(
+        valid_ipos
+    )
+
+    # --------------------------------------------------------
+    # NO ELIGIBLE IPOs
     # --------------------------------------------------------
 
     if not valid_ipos:
 
-        fail(
-            "No complete IPOs are available "
-            "for CSV generation."
+        print(
+            "No IPOs are scheduled for listing "
+            "exactly two days from today."
+        )
+
+        print(
+            "Skipping CSV generation. "
+            "Previous CSV and metadata will be preserved."
+        )
+
+        return (
+            0,
+            Path(""),
+            [],
+            flagged_ipos,
         )
 
     # --------------------------------------------------------
@@ -1288,16 +1397,22 @@ def generate(
             for ipo in complete_ipos
             if ipo["status"] == "upcoming"
         ),
+      "closed_count": sum(
+    1
+    for ipo in complete_ipos
+    if ipo["status"] == "closed"
+),
 
         # THIS is what the current website expects.
         "complete_ipos": (
             complete_ipos
         ),
 
-        "statuses": [
-            "open",
-            "upcoming",
-        ],
+  "statuses": [
+    "open",
+    "upcoming",
+    "closed",
+],
 
         "template": (
             TEMPLATE.name
@@ -1415,9 +1530,17 @@ def main() -> None:
         "=========================================="
     )
 
-    print(
-        f"Generated file : {output_path.name}"
-    )
+    if count > 0:
+
+        print(
+            f"Generated file : {output_path.name}"
+        )
+
+    else:
+
+        print(
+            "Generated file : No new CSV generated"
+        )
 
     print(
         f"Generated rows : {count}"
@@ -1436,7 +1559,10 @@ def main() -> None:
         f"Upcoming rows  : "
         f"{sum(1 for ipo in valid_ipos if str(ipo.get('status', '')).lower() == 'upcoming')}"
     )
-
+print(
+    f"Closed rows    : "
+    f"{sum(1 for ipo in valid_ipos if str(ipo.get('status', '')).lower() == 'closed')}"
+)
     print()
 
     if flagged_ipos:
