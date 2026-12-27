@@ -14,7 +14,7 @@
     .actions { display:flex; gap:10px; flex-wrap:wrap; }
     a.btn { text-decoration:none; display:inline-block; padding:11px 16px; border-radius:10px; font-weight:700; border:1px solid #cfd7e6; background:white; color:#16315c; }
     a.primary { background:#16315c; color:#fff; border-color:#16315c; }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
     .card { background:white; border:1px solid #e0e6ef; border-radius:14px; padding:18px; }
     .label { color:#667085; font-size:13px; margin-bottom:7px; }
     .value { font-size:24px; font-weight:800; }
@@ -26,6 +26,7 @@
     .badge { display:inline-block; padding:4px 8px; border-radius:999px; font-weight:700; font-size:12px; text-transform:capitalize; background:#eef2f7; }
     .open { background:#e9f7ef; color:#17683a; }
     .upcoming { background:#fff4dd; color:#8a5b00; }
+    .closed { background:#eef2f7; color:#475467; }
     .status { margin:14px 0; color:#667085; }
     .empty { padding:36px; text-align:center; color:#667085; }
     footer { margin-top:18px; color:#7a8495; font-size:13px; }
@@ -48,6 +49,7 @@
   <div class="cards">
     <div class="card"><div class="label">Complete IPOs</div><div class="value" id="count">—</div></div>
     <div class="card"><div class="label">Open</div><div class="value" id="openCount">—</div></div>
+    <div class="card"><div class="label">Closed</div><div class="value" id="closedCount">—</div></div>
     <div class="card"><div class="label">Upcoming</div><div class="value" id="upcomingCount">—</div></div>
   </div>
 
@@ -70,7 +72,7 @@
   </div>
 
   <footer>
-    The generation job includes both <strong>open</strong> and <strong>upcoming</strong> IPOs. Incomplete records are omitted from the downloadable CSV.
+    The generation job includes <strong>open</strong>, <strong>closed</strong>, and <strong>upcoming</strong> IPOs with a bidding start date in the next seven days or a bidding end date in the previous seven days. Incomplete records are omitted from the downloadable CSV.
   </footer>
 </div>
 <script>
@@ -85,6 +87,7 @@
     const items = Array.isArray(data.complete_ipos) ? data.complete_ipos : [];
     document.getElementById('count').textContent = items.length;
     document.getElementById('openCount').textContent = items.filter(x => x.status === 'open').length;
+    document.getElementById('closedCount').textContent = items.filter(x => x.status === 'closed').length;
     document.getElementById('upcomingCount').textContent = items.filter(x => x.status === 'upcoming').length;
     meta.textContent = `Generated ${data.generated_date_ddmmyyyy || ''} • ${data.csv_filename || ''}`;
     const download = document.getElementById('download');

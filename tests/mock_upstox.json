@@ -8,6 +8,8 @@
       "status": "open",
       "isin": "INE000000001",
       "timeline": {
+        "bidding_start_date": "2026-12-10",
+        "bidding_end_date": "2026-12-12",
         "listing_date": "2026-12-12"
       }
     },
@@ -18,6 +20,8 @@
       "status": "open",
       "isin": "INE000000002",
       "timeline": {
+        "bidding_start_date": "2026-12-08",
+        "bidding_end_date": "2026-12-10",
         "listing_date": "2026-12-12"
       }
     }
@@ -30,6 +34,8 @@
       "status": "upcoming",
       "isin": "INE000000003",
       "timeline": {
+        "bidding_start_date": "2026-12-12",
+        "bidding_end_date": "2026-12-14",
         "listing_date": "2026-12-12"
       }
     },
@@ -40,6 +46,20 @@
       "status": "upcoming",
       "isin": "INE000000002",
       "timeline": {
+        "listing_date": "2026-12-12"
+      }
+    }
+  ],
+  "closed": [
+    {
+      "id": "demo-closed-ipo",
+      "symbol": "DEMOCLOSED",
+      "name": "Demo Closed Limited IPO",
+      "status": "closed",
+      "isin": "INE000000004",
+      "timeline": {
+        "bidding_start_date": "2026-12-01",
+        "bidding_end_date": "2026-12-08",
         "listing_date": "2026-12-12"
       }
     }

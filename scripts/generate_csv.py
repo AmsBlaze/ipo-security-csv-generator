@@ -22,7 +22,7 @@ TEMPLATE = ROOT / "template" / "NSE_CM_security_template.csv"
 OUTPUT_DIR = ROOT / "output"
 METADATA = OUTPUT_DIR / "latest.json"
 UPSTOX_URL = "https://api.upstox.com/v2/ipos"
-STATUSES = ("open", "upcoming")
+STATUSES = ("open", "closed", "upcoming")
 REQUIRED_REPLACEMENTS = ("FinInstrmId", "TckrSymb", "FinInstrmNm", "ISIN")
 REQUIRED_IPO_FIELDS = ("symbol", "name", "isin")
 IST = ZoneInfo("Asia/Kolkata")
@@ -89,42 +89,43 @@ def fetch_ipo_details(token: str, ipo_id: str) -> dict:
         return {}
 
 
-def get_closing_date(ipo: dict) -> date | None:
-    """Extract the IPO closing date, never using its listing date."""
+def get_bidding_date(ipo: dict, field: str) -> date | None:
     timeline = ipo.get("timeline") or {}
-    closing_date = next((
+    bidding_date = next((
         value for value in (
-            timeline.get("issue_end_date"),
-            timeline.get("closing_date"),
-            timeline.get("close_date"),
-            ipo.get("issue_end_date"),
-            ipo.get("closing_date"),
-            ipo.get("close_date"),
+            timeline.get(field),
+            ipo.get(field),
         ) if value
     ), None)
-    if not closing_date:
+    if not bidding_date:
         return None
     try:
-        return date.fromisoformat(str(closing_date).strip())
+        return date.fromisoformat(str(bidding_date).strip())
     except ValueError:
         return None
 
 
 def filter_ipos_for_generation(ipos: list[dict], today: date | None = None) -> list[dict]:
-    """Include IPOs closing from two days ago through two days ahead, inclusive."""
+    """Include IPOs bidding within the next or previous seven days, inclusive."""
     if today is None:
         today = datetime.now(IST).date()
-    start_date = today - timedelta(days=2)
-    end_date = today + timedelta(days=2)
+    earliest_end_date = today - timedelta(days=7)
+    latest_start_date = today + timedelta(days=7)
     eligible: list[dict] = []
     for ipo in ipos:
-        closing_date = get_closing_date(ipo)
-        if closing_date is None:
-            print(f"FLAGGED / SKIPPED: {ipo.get('name') or ipo.get('id')}: missing or invalid closing date.")
-            continue
-        if start_date <= closing_date <= end_date:
+        bidding_start_date = get_bidding_date(ipo, "bidding_start_date")
+        bidding_end_date = get_bidding_date(ipo, "bidding_end_date")
+        if (
+            (bidding_start_date and today <= bidding_start_date <= latest_start_date)
+            or (bidding_end_date and earliest_end_date <= bidding_end_date <= today)
+        ):
             eligible.append(ipo)
-            print(f"ELIGIBLE IPO: {ipo.get('name') or ipo.get('id')} | Closing date: {closing_date}")
+            print(
+                f"ELIGIBLE IPO: {ipo.get('name') or ipo.get('id')} | "
+                f"Bidding start: {bidding_start_date} | Bidding end: {bidding_end_date}"
+            )
+        elif bidding_start_date is None and bidding_end_date is None:
+            print(f"FLAGGED / SKIPPED: {ipo.get('name') or ipo.get('id')}: missing or invalid bidding dates.")
     return eligible
 
 
@@ -138,7 +139,13 @@ def enrich_missing_fields(token: str, ipos: list[dict]) -> tuple[list[dict], lis
     details_cache: dict[str, dict] = {}
     for ipo in ipos:
         ipo_copy = dict(ipo)
-        if get_missing_fields(ipo_copy) or get_closing_date(ipo_copy) is None:
+        if (
+            get_missing_fields(ipo_copy)
+            or any(
+                get_bidding_date(ipo_copy, field) is None
+                for field in ("bidding_start_date", "bidding_end_date")
+            )
+        ):
             ipo_id = str(ipo_copy.get("id") or "").strip()
             if ipo_id:
                 if ipo_id not in details_cache:
@@ -150,12 +157,13 @@ def enrich_missing_fields(token: str, ipos: list[dict]) -> tuple[list[dict], lis
                         detail_value = str(details.get(field) or "").strip()
                         if detail_value:
                             ipo_copy[field] = detail_value
-                if get_closing_date(ipo_copy) is None:
-                    detail_closing_date = get_closing_date(details)
-                    if detail_closing_date:
-                        timeline = dict(ipo_copy.get("timeline") or {})
-                        timeline["issue_end_date"] = detail_closing_date.isoformat()
-                        ipo_copy["timeline"] = timeline
+                for field in ("bidding_start_date", "bidding_end_date"):
+                    if get_bidding_date(ipo_copy, field) is None:
+                        detail_date = get_bidding_date(details, field)
+                        if detail_date:
+                            timeline = dict(ipo_copy.get("timeline") or {})
+                            timeline[field] = detail_date.isoformat()
+                            ipo_copy["timeline"] = timeline
         missing = get_missing_fields(ipo_copy)
         if missing:
             flagged_ipos.append({"id": str(ipo_copy.get("id") or ""), "name": str(ipo_copy.get("name") or ""), "status": str(ipo_copy.get("status") or "").lower(), "missing_fields": missing})
@@ -200,8 +208,8 @@ def fetch_mock(path: Path) -> list[dict]:
 
 
 def normalize_and_dedupe(ipos: list[dict]) -> list[dict]:
-    """Keep OPEN and UPCOMING IPOs, with OPEN taking precedence."""
-    priority = {"open": 0, "upcoming": 1}
+    """Keep supported IPO statuses, preferring open over upcoming over closed."""
+    priority = {"open": 0, "upcoming": 1, "closed": 2}
     selected: dict[str, dict] = {}
     for ipo in ipos:
         status = str(ipo.get("status") or "").lower()
@@ -256,7 +264,7 @@ def generate(ipos: list[dict], token: str | None = None, today: date | None = No
 
     valid_ipos = filter_ipos_for_generation(valid_ipos, today=today)
     if not valid_ipos:
-        print("No IPOs have a closing date within two days before or after today.")
+        print("No IPOs have bidding dates within the previous or next seven days.")
         print("Skipping CSV generation. Previous CSV and metadata will be preserved.")
         return 0, Path(""), [], flagged_ipos
 
@@ -306,9 +314,9 @@ def generate(ipos: list[dict], token: str | None = None, today: date | None = No
         "skipped_count": len(flagged_ipos),
         "open_count": sum(1 for ipo in complete_ipos if ipo["status"] == "open"),
         "upcoming_count": sum(1 for ipo in complete_ipos if ipo["status"] == "upcoming"),
-        "closed_count": 0,
+        "closed_count": sum(1 for ipo in complete_ipos if ipo["status"] == "closed"),
         "complete_ipos": complete_ipos,
-        "statuses": ["open", "upcoming"],
+        "statuses": list(STATUSES),
         "template": TEMPLATE.name,
         "replaced_columns": list(REQUIRED_REPLACEMENTS),
         "skipped_ipos": flagged_ipos,
@@ -347,6 +355,7 @@ def main() -> None:
     print(f"Generated rows : {count}")
     print(f"Skipped IPOs   : {len(flagged_ipos)}")
     print(f"Open rows      : {sum(1 for ipo in valid_ipos if str(ipo.get('status', '')).lower() == 'open')}")
+    print(f"Closed rows    : {sum(1 for ipo in valid_ipos if str(ipo.get('status', '')).lower() == 'closed')}")
     print(f"Upcoming rows  : {sum(1 for ipo in valid_ipos if str(ipo.get('status', '')).lower() == 'upcoming')}")
     print("==========================================")
 

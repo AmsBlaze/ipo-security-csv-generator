@@ -1,5 +1,6 @@
 import csv
 import importlib.util
+import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -8,7 +9,7 @@ generator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(generator)
 
 
-def test_generation_includes_two_day_window(tmp_path, monkeypatch):
+def test_generation_includes_bidding_window(tmp_path, monkeypatch):
     mock = generator.fetch_mock(ROOT / "tests" / "mock_upstox.json")
 
     template_copy = tmp_path / "template.csv"
@@ -20,27 +21,45 @@ def test_generation_includes_two_day_window(tmp_path, monkeypatch):
     today = generator.date(2026, 12, 10)
     count, output_path, _valid, _flagged = generator.generate(mock, today=today)
 
-    assert count == 3
+    assert count == 4
     assert output_path.name == "NSE_CM_security_10122026.csv"
 
     with output_path.open("r", encoding="utf-8", newline="") as file:
         output_rows = list(csv.reader(file))
-    assert len(output_rows) == 4
+    assert len(output_rows) == 5
+
+    metadata = json.loads((tmp_path / "latest.json").read_text())
+    assert metadata["closed_count"] == 1
+    assert metadata["statuses"] == ["open", "closed", "upcoming"]
 
 
-def test_listing_filter_includes_minus_two_through_plus_two():
+def test_bidding_filter_includes_start_next_seven_and_end_previous_seven_days():
     ipos = []
-    for offset in range(-3, 4):
-        listing_date = generator.date(2026, 12, 10) + generator.timedelta(days=offset)
-        ipos.append({
-            "id": str(offset),
-            "name": f"Offset {offset}",
-            "timeline": {"listing_date": listing_date.isoformat()},
-        })
+    today = generator.date(2026, 12, 10)
+    for offset in range(-8, 9):
+        date_value = (today + generator.timedelta(days=offset)).isoformat()
+        ipos.append({"id": f"start-{offset}", "timeline": {"bidding_start_date": date_value}})
+        ipos.append({"id": f"end-{offset}", "timeline": {"bidding_end_date": date_value}})
 
     eligible = generator.filter_ipos_for_generation(
         ipos,
-        today=generator.date(2026, 12, 10),
+        today=today,
     )
 
-    assert [ipo["id"] for ipo in eligible] == ["-2", "-1", "0", "1", "2"]
+    assert {ipo["id"] for ipo in eligible} == {
+        *(f"end-{offset}" for offset in range(-7, 1)),
+        *(f"start-{offset}" for offset in range(0, 8)),
+    }
+
+
+def test_normalize_and_dedupe_includes_closed_status():
+    ipos = [
+        {"id": "closed", "status": "closed"},
+        {"id": "shared", "status": "closed"},
+        {"id": "shared", "status": "open"},
+    ]
+
+    assert generator.normalize_and_dedupe(ipos) == [
+        {"id": "closed", "status": "closed"},
+        {"id": "shared", "status": "open"},
+    ]
