@@ -1,18 +1,15 @@
 # IPO Security CSV Generator
 
-A GitHub Actions + GitHub Pages project that fetches open and upcoming IPOs from Upstox and generates an NSE-security-master-shaped CSV.
+A GitHub Actions + GitHub Pages project that fetches IPOs in open, closed, listed, and upcoming states from Upstox and generates an NSE-security-master-shaped CSV.
 
-## Listing-date window
+## IPO listing window
 
-The CSV includes IPOs whose listing dates fall from **2 calendar days before today through 2 calendar days after today**, inclusive:
+The CSV includes IPOs whose listing dates fall from **30 calendar days before today through 30 calendar days after today**, inclusive. This includes recently closed and listed IPOs:
 
-- 2 days ago
-- yesterday
-- today
-- tomorrow
-- 2 days from today
+- IPOs listed in the past 30 days
+- IPOs listing today or within the next 30 days
 
-Dates use **Asia/Kolkata**. No eligible IPO means no new CSV or metadata is written.
+Dates use **Asia/Kolkata**. If no eligible IPOs are found, the generator writes a new CSV containing only the template header and refreshes metadata with zero IPOs, preventing the site from continuing to show a stale snapshot.
 
 ## Manual run
 

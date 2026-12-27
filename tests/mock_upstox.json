@@ -43,5 +43,29 @@
         "listing_date": "2026-12-12"
       }
     }
+  ],
+  "closed": [
+    {
+      "id": "demo-closed-ipo",
+      "symbol": "DEMOCLOSED",
+      "name": "Demo Closed Limited IPO",
+      "status": "closed",
+      "isin": "INE000000004",
+      "timeline": {
+        "listing_date": "2026-12-22"
+      }
+    }
+  ],
+  "listed": [
+    {
+      "id": "demo-listed-ipo",
+      "symbol": "DEMOLISTED",
+      "name": "Demo Listed Limited IPO",
+      "status": "listed",
+      "isin": "INE000000005",
+      "timeline": {
+        "listing_date": "2026-12-18"
+      }
+    }
   ]
 }
