@@ -1,101 +1,117 @@
 {
-  "generated_utc": "2026-12-10T01:40:42.318647+00:00",
-  "generated_ist": "2026-12-10T07:10:42.318645+05:30",
-  "generated_date_ddmmyyyy": "10/12/2026",
-  "filename": "NSE_CM_security_10122026.csv",
-  "csv_filename": "NSE_CM_security_10122026.csv",
-  "ipo_count": 12,
-  "skipped_count": 20,
-  "open_count": 10,
-  "upcoming_count": 2,
+  "generated_utc": "2026-12-27T16:49:27.884408+00:00",
+  "generated_ist": "2026-12-27T22:19:27.884406+05:30",
+  "generated_date_ddmmyyyy": "27/12/2026",
+  "filename": "NSE_CM_security_27122026.csv",
+  "csv_filename": "NSE_CM_security_27122026.csv",
+  "ipo_count": 14,
+  "skipped_count": 19,
+  "open_count": 5,
+  "upcoming_count": 0,
+  "closed_count": 9,
   "complete_ipos": [
     {
-      "ipo_name": "Social Worth Technologies IPO",
+      "ipo_name": "Conceptia Technologies IPO",
       "status": "open",
-      "symbol": "FIBE",
-      "instrument_name": "Social Worth Technologies",
-      "isin": "INE563X01029"
+      "symbol": "CONCEPTIA",
+      "instrument_name": "Conceptia Technologies",
+      "isin": "INE1MDB01015"
     },
     {
-      "ipo_name": "Oravel Stays (OYO) IPO",
+      "ipo_name": "Oswal Cables IPO",
       "status": "open",
-      "symbol": "PRISMOYO",
-      "instrument_name": "Oravel Stays (OYO)",
-      "isin": "INE561T01021"
+      "symbol": "OSWALCABLE",
+      "instrument_name": "Oswal Cables",
+      "isin": "INE2HP101027"
     },
     {
-      "ipo_name": "Lalbaba Engineering IPO",
+      "ipo_name": "Shriram Food Industry IPO",
       "status": "open",
-      "symbol": "LALBABA",
-      "instrument_name": "Lalbaba Engineering",
-      "isin": "INE1EEP01028"
+      "symbol": "SFIL",
+      "instrument_name": "Shriram Food Industry",
+      "isin": "INE0QY301015"
     },
     {
-      "ipo_name": "Aditya Creative Ornaments IPO",
+      "ipo_name": "Transline Technologies IPO",
       "status": "open",
-      "symbol": "ACOL",
-      "instrument_name": "Aditya Creative Ornaments",
-      "isin": "INE1V0J01013"
+      "symbol": "TRANSLINE",
+      "instrument_name": "Transline Technologies",
+      "isin": "INE0OR401022"
     },
     {
-      "ipo_name": "InCred Holdings IPO",
+      "ipo_name": "Utazzo Services IPO",
       "status": "open",
-      "symbol": "INCRDFIN",
-      "instrument_name": "InCred Holdings",
-      "isin": "INE732W01014"
+      "symbol": "UTAZZO",
+      "instrument_name": "Utazzo Services",
+      "isin": "INE1DRC01012"
     },
     {
-      "ipo_name": "Sobo Films Holdings IPO",
-      "status": "open",
-      "symbol": "SOBO",
-      "instrument_name": "Sobo Films Holdings",
-      "isin": "INE1NXX01015"
+      "ipo_name": "Maharaja Polyfab IPO",
+      "status": "closed",
+      "symbol": "MAHARAJA",
+      "instrument_name": "Maharaja Polyfab",
+      "isin": "INE2KOI01019"
     },
     {
-      "ipo_name": "Veritas Finance IPO",
-      "status": "open",
-      "symbol": "VERITASFIN",
-      "instrument_name": "Veritas Finance",
-      "isin": "INE448U01011"
+      "ipo_name": "Supreet Chemicals IPO",
+      "status": "closed",
+      "symbol": "SUPREET",
+      "instrument_name": "Supreet Chemicals",
+      "isin": "INE0LDS01021"
     },
     {
-      "ipo_name": "Mehta Hitech Industries IPO",
-      "status": "open",
-      "symbol": "MEHTAHITEC",
-      "instrument_name": "Mehta Hitech Industries",
-      "isin": "INE1FZX01016"
+      "ipo_name": "Krishna Buildspace IPO",
+      "status": "closed",
+      "symbol": "KBUILD",
+      "instrument_name": "Krishna Buildspace",
+      "isin": "INE1L6W01015"
     },
     {
-      "ipo_name": "Milestone Gears IPO",
-      "status": "open",
-      "symbol": "MILEGEARS",
-      "instrument_name": "Milestone Gears",
-      "isin": "INE1V5E01021"
+      "ipo_name": "Sagar Defence Engineering IPO",
+      "status": "closed",
+      "symbol": "SDE",
+      "instrument_name": "Sagar Defence Engineering",
+      "isin": "INE0H1W01021"
     },
     {
-      "ipo_name": "Mother Agri Food IPO",
-      "status": "open",
-      "symbol": "MOTHERAGRI",
-      "instrument_name": "Mother Agri Food",
-      "isin": "INE0ROK01014"
+      "ipo_name": "Neptune Holidays IPO",
+      "status": "closed",
+      "symbol": "NEP",
+      "instrument_name": "Neptune Holidays",
+      "isin": "INE17CN01012"
     },
     {
-      "ipo_name": "Sri Priyanka Geo Commex IPO",
-      "status": "upcoming",
-      "symbol": "SPGCL",
-      "instrument_name": "Sri Priyanka Geo Commex",
-      "isin": "INE0WEN01019"
+      "ipo_name": "Ecofuel Systems India IPO",
+      "status": "closed",
+      "symbol": "ECOFUEL",
+      "instrument_name": "Ecofuel Systems India",
+      "isin": "INE1CBG01019"
     },
     {
-      "ipo_name": "Solar91 Cleantech IPO",
-      "status": "upcoming",
-      "symbol": "SOLAR91",
-      "instrument_name": "Solar91 Cleantech",
-      "isin": "INE0U5I01016"
+      "ipo_name": "Anjali Labtech IPO",
+      "status": "closed",
+      "symbol": "ANJALILAB",
+      "instrument_name": "Anjali Labtech",
+      "isin": "INE1L8901028"
+    },
+    {
+      "ipo_name": "Apar Advertisers IPO",
+      "status": "closed",
+      "symbol": "APARADVT",
+      "instrument_name": "Apar Advertisers",
+      "isin": "INE24BT01017"
+    },
+    {
+      "ipo_name": "NDR InvIT Trust",
+      "status": "closed",
+      "symbol": "NDRINVIT",
+      "instrument_name": "NDR InvIT Trust",
+      "isin": "INE0Q7Q23015"
     }
   ],
   "statuses": [
     "open",
+    "closed",
     "upcoming"
   ],
   "template": "NSE_CM_security_template.csv",
@@ -106,15 +122,6 @@
     "ISIN"
   ],
   "skipped_ipos": [
-    {
-      "id": "atomberg-technologies-limited-ipo",
-      "name": "Atomberg Technologies IPO",
-      "status": "upcoming",
-      "missing_fields": [
-        "symbol",
-        "isin"
-      ]
-    },
     {
       "id": "parle-products-limited-ipo",
       "name": "Parle Products IPO",
