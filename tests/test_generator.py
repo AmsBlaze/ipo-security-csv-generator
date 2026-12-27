@@ -17,20 +17,20 @@ def test_generation_includes_recent_closed_and_listed_ipos(tmp_path, monkeypatch
     monkeypatch.setattr(generator, "OUTPUT_DIR", tmp_path)
     monkeypatch.setattr(generator, "METADATA", tmp_path / "latest.json")
 
-    today = generator.date(2026, 12, 10)
+    today = generator.date(2026, 12, 15)
     count, output_path, _valid, _flagged = generator.generate(mock, today=today)
 
     assert count == 5
-    assert output_path.name == "NSE_CM_security_10122026.csv"
+    assert output_path.name == "NSE_CM_security_15122026.csv"
 
     with output_path.open("r", encoding="utf-8", newline="") as file:
         output_rows = list(csv.reader(file))
     assert len(output_rows) == 6
 
 
-def test_listing_filter_includes_minus_thirty_through_plus_thirty():
+def test_listing_filter_includes_minus_seven_through_plus_seven():
     ipos = []
-    for offset in (-31, -30, 0, 30, 31):
+    for offset in (-8, -7, 0, 7, 8):
         listing_date = generator.date(2026, 12, 10) + generator.timedelta(days=offset)
         ipos.append({
             "id": str(offset),
@@ -43,7 +43,7 @@ def test_listing_filter_includes_minus_thirty_through_plus_thirty():
         today=generator.date(2026, 12, 10),
     )
 
-    assert [ipo["id"] for ipo in eligible] == ["-30", "0", "30"]
+    assert [ipo["id"] for ipo in eligible] == ["-7", "0", "7"]
 
 
 def test_no_eligible_ipos_writes_fresh_empty_output(tmp_path, monkeypatch):

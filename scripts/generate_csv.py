@@ -23,7 +23,7 @@ OUTPUT_DIR = ROOT / "output"
 METADATA = OUTPUT_DIR / "latest.json"
 UPSTOX_URL = "https://api.upstox.com/v2/ipos"
 STATUSES = ("open", "closed", "listed", "upcoming")
-LISTING_WINDOW_DAYS = 30
+LISTING_WINDOW_DAYS = 7
 REQUIRED_REPLACEMENTS = ("FinInstrmId", "TckrSymb", "FinInstrmNm", "ISIN")
 REQUIRED_IPO_FIELDS = ("symbol", "name", "isin")
 IST = ZoneInfo("Asia/Kolkata")
@@ -108,7 +108,7 @@ def get_listing_date(ipo: dict) -> date | None:
 
 
 def filter_ipos_for_generation(ipos: list[dict], today: date | None = None) -> list[dict]:
-    """Include IPOs listing within 30 days before or after today, inclusive."""
+    """Include IPOs listing within seven days before or after today, inclusive."""
     if today is None:
         today = datetime.now(IST).date()
     start_date = today - timedelta(days=LISTING_WINDOW_DAYS)
@@ -253,7 +253,7 @@ def generate(ipos: list[dict], token: str | None = None, today: date | None = No
 
     valid_ipos = filter_ipos_for_generation(valid_ipos, today=today)
     if not valid_ipos:
-        print("No IPOs have a listing date within 30 days before or after today.")
+        print("No IPOs have a listing date within seven days before or after today.")
         print("Generating an empty CSV and fresh metadata instead of publishing stale IPO data.")
 
     indices = {column: header.index(column) for column in REQUIRED_REPLACEMENTS}

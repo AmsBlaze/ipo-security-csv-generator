@@ -4,10 +4,10 @@ A GitHub Actions + GitHub Pages project that fetches IPOs in open, closed, liste
 
 ## IPO listing window
 
-The CSV includes IPOs whose listing dates fall from **30 calendar days before today through 30 calendar days after today**, inclusive. This includes recently closed and listed IPOs:
+The CSV includes IPOs whose listing dates fall from **7 calendar days before today through 7 calendar days after today**, inclusive. This includes recently closed and listed IPOs:
 
-- IPOs listed in the past 30 days
-- IPOs listing today or within the next 30 days
+- IPOs listed in the past 7 days
+- IPOs listing today or within the next 7 days
 
 Dates use **Asia/Kolkata**. If no eligible IPOs are found, the generator writes a new CSV containing only the template header and refreshes metadata with zero IPOs, preventing the site from continuing to show a stale snapshot.
 
