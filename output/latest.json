@@ -1,50 +1,15 @@
 {
-  "generated_utc": "2026-12-27T17:28:47.121443+00:00",
-  "generated_ist": "2026-12-27T22:58:47.121441+05:30",
-  "generated_date_ddmmyyyy": "27/12/2026",
-  "filename": "NSE_CM_security_27122026.csv",
-  "csv_filename": "NSE_CM_security_27122026.csv",
-  "ipo_count": 14,
+  "generated_utc": "2026-12-28T21:39:24.495406+00:00",
+  "generated_ist": "2026-12-29T03:09:24.495404+05:30",
+  "generated_date_ddmmyyyy": "29/12/2026",
+  "filename": "NSE_CM_security_29122026.csv",
+  "csv_filename": "NSE_CM_security_29122026.csv",
+  "ipo_count": 7,
   "skipped_count": 19,
-  "open_count": 5,
+  "open_count": 0,
   "upcoming_count": 0,
-  "closed_count": 9,
+  "closed_count": 7,
   "complete_ipos": [
-    {
-      "ipo_name": "Conceptia Technologies IPO",
-      "status": "open",
-      "symbol": "CONCEPTIA",
-      "instrument_name": "Conceptia Technologies",
-      "isin": "INE1MDB01015"
-    },
-    {
-      "ipo_name": "Oswal Cables IPO",
-      "status": "open",
-      "symbol": "OSWALCABLE",
-      "instrument_name": "Oswal Cables",
-      "isin": "INE2HP101027"
-    },
-    {
-      "ipo_name": "Shriram Food Industry IPO",
-      "status": "open",
-      "symbol": "SFIL",
-      "instrument_name": "Shriram Food Industry",
-      "isin": "INE0QY301015"
-    },
-    {
-      "ipo_name": "Transline Technologies IPO",
-      "status": "open",
-      "symbol": "TRANSLINE",
-      "instrument_name": "Transline Technologies",
-      "isin": "INE0OR401022"
-    },
-    {
-      "ipo_name": "Utazzo Services IPO",
-      "status": "open",
-      "symbol": "UTAZZO",
-      "instrument_name": "Utazzo Services",
-      "isin": "INE1DRC01012"
-    },
     {
       "ipo_name": "Maharaja Polyfab IPO",
       "status": "closed",
@@ -86,20 +51,6 @@
       "symbol": "ECOFUEL",
       "instrument_name": "Ecofuel Systems India",
       "isin": "INE1CBG01019"
-    },
-    {
-      "ipo_name": "Anjali Labtech IPO",
-      "status": "closed",
-      "symbol": "ANJALILAB",
-      "instrument_name": "Anjali Labtech",
-      "isin": "INE1L8901028"
-    },
-    {
-      "ipo_name": "Apar Advertisers IPO",
-      "status": "closed",
-      "symbol": "APARADVT",
-      "instrument_name": "Apar Advertisers",
-      "isin": "INE24BT01017"
     },
     {
       "ipo_name": "NDR InvIT Trust",
