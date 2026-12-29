@@ -1,15 +1,43 @@
 {
-  "generated_utc": "2026-12-28T21:39:24.495406+00:00",
-  "generated_ist": "2026-12-29T03:09:24.495404+05:30",
-  "generated_date_ddmmyyyy": "29/12/2026",
-  "filename": "NSE_CM_security_29122026.csv",
-  "csv_filename": "NSE_CM_security_29122026.csv",
-  "ipo_count": 7,
+  "generated_utc": "2026-12-29T19:00:37.673322+00:00",
+  "generated_ist": "2026-12-30T00:30:37.673319+05:30",
+  "generated_date_ddmmyyyy": "30/12/2026",
+  "filename": "NSE_CM_security_30122026.csv",
+  "csv_filename": "NSE_CM_security_30122026.csv",
+  "ipo_count": 8,
   "skipped_count": 19,
-  "open_count": 0,
+  "open_count": 4,
   "upcoming_count": 0,
-  "closed_count": 7,
+  "closed_count": 4,
   "complete_ipos": [
+    {
+      "ipo_name": "Conceptia Technologies IPO",
+      "status": "open",
+      "symbol": "CONCEPTIA",
+      "instrument_name": "Conceptia Technologies",
+      "isin": "INE1MDB01015"
+    },
+    {
+      "ipo_name": "Oswal Cables IPO",
+      "status": "open",
+      "symbol": "OSWALCABLE",
+      "instrument_name": "Oswal Cables",
+      "isin": "INE2HP101027"
+    },
+    {
+      "ipo_name": "Shriram Food Industry IPO",
+      "status": "open",
+      "symbol": "SFIL",
+      "instrument_name": "Shriram Food Industry",
+      "isin": "INE0QY301015"
+    },
+    {
+      "ipo_name": "Transline Technologies IPO",
+      "status": "open",
+      "symbol": "TRANSLINE",
+      "instrument_name": "Transline Technologies",
+      "isin": "INE0OR401022"
+    },
     {
       "ipo_name": "Maharaja Polyfab IPO",
       "status": "closed",
@@ -37,27 +65,6 @@
       "symbol": "SDE",
       "instrument_name": "Sagar Defence Engineering",
       "isin": "INE0H1W01021"
-    },
-    {
-      "ipo_name": "Neptune Holidays IPO",
-      "status": "closed",
-      "symbol": "NEP",
-      "instrument_name": "Neptune Holidays",
-      "isin": "INE17CN01012"
-    },
-    {
-      "ipo_name": "Ecofuel Systems India IPO",
-      "status": "closed",
-      "symbol": "ECOFUEL",
-      "instrument_name": "Ecofuel Systems India",
-      "isin": "INE1CBG01019"
-    },
-    {
-      "ipo_name": "NDR InvIT Trust",
-      "status": "closed",
-      "symbol": "NDRINVIT",
-      "instrument_name": "NDR InvIT Trust",
-      "isin": "INE0Q7Q23015"
     }
   ],
   "statuses": [
