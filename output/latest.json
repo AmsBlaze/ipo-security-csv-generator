@@ -1,70 +1,42 @@
 {
-  "generated_utc": "2026-12-29T19:00:37.673322+00:00",
-  "generated_ist": "2026-12-30T00:30:37.673319+05:30",
-  "generated_date_ddmmyyyy": "30/12/2026",
-  "filename": "NSE_CM_security_30122026.csv",
-  "csv_filename": "NSE_CM_security_30122026.csv",
-  "ipo_count": 8,
+  "generated_utc": "2026-12-30T23:11:21.242200+00:00",
+  "generated_ist": "2026-12-31T04:41:21.242198+05:30",
+  "generated_date_ddmmyyyy": "31/12/2026",
+  "filename": "NSE_CM_security_31122026.csv",
+  "csv_filename": "NSE_CM_security_31122026.csv",
+  "ipo_count": 4,
   "skipped_count": 19,
-  "open_count": 4,
+  "open_count": 0,
   "upcoming_count": 0,
   "closed_count": 4,
   "complete_ipos": [
     {
-      "ipo_name": "Conceptia Technologies IPO",
-      "status": "open",
-      "symbol": "CONCEPTIA",
-      "instrument_name": "Conceptia Technologies",
-      "isin": "INE1MDB01015"
-    },
-    {
-      "ipo_name": "Oswal Cables IPO",
-      "status": "open",
-      "symbol": "OSWALCABLE",
-      "instrument_name": "Oswal Cables",
-      "isin": "INE2HP101027"
-    },
-    {
-      "ipo_name": "Shriram Food Industry IPO",
-      "status": "open",
-      "symbol": "SFIL",
-      "instrument_name": "Shriram Food Industry",
-      "isin": "INE0QY301015"
-    },
-    {
       "ipo_name": "Transline Technologies IPO",
-      "status": "open",
+      "status": "closed",
       "symbol": "TRANSLINE",
       "instrument_name": "Transline Technologies",
       "isin": "INE0OR401022"
     },
     {
-      "ipo_name": "Maharaja Polyfab IPO",
+      "ipo_name": "Conceptia Technologies IPO",
       "status": "closed",
-      "symbol": "MAHARAJA",
-      "instrument_name": "Maharaja Polyfab",
-      "isin": "INE2KOI01019"
+      "symbol": "CONCEPTIA",
+      "instrument_name": "Conceptia Technologies",
+      "isin": "INE1MDB01015"
     },
     {
-      "ipo_name": "Supreet Chemicals IPO",
+      "ipo_name": "Shriram Food Industry IPO",
       "status": "closed",
-      "symbol": "SUPREET",
-      "instrument_name": "Supreet Chemicals",
-      "isin": "INE0LDS01021"
+      "symbol": "SFIL",
+      "instrument_name": "Shriram Food Industry",
+      "isin": "INE0QY301015"
     },
     {
-      "ipo_name": "Krishna Buildspace IPO",
+      "ipo_name": "Oswal Cables IPO",
       "status": "closed",
-      "symbol": "KBUILD",
-      "instrument_name": "Krishna Buildspace",
-      "isin": "INE1L6W01015"
-    },
-    {
-      "ipo_name": "Sagar Defence Engineering IPO",
-      "status": "closed",
-      "symbol": "SDE",
-      "instrument_name": "Sagar Defence Engineering",
-      "isin": "INE0H1W01021"
+      "symbol": "OSWALCABLE",
+      "instrument_name": "Oswal Cables",
+      "isin": "INE2HP101027"
     }
   ],
   "statuses": [
